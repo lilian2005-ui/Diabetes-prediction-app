@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Diabetes Prediction System</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 0;
+            background: linear-gradient(135deg, #dbe9f4, #5fbed6);
+        }
+
+        .container {
+            display: flex;
+            height: 100vh;
+        }
+
+        /* LEFT PANEL */
+        .sidebar {
+            width: 32%;
+            background: #ffffff;
+            color: rgb(20, 29, 153);
+            padding: 25px;
+        }
+
+        .sidebar h2 {
+            color: #1e3a5f;
+            font-size: 22px;
+        }
+
+        .box {
+            background: rgba(139, 100, 100, 0.1);
+            padding: 12px;
+            margin: 12px 0;
+            border-radius: 12px;
+            font-size: 15px;
+        }
+
+        .feature-title {
+            margin-top: 20px;
+            font-size: 18px;
+            color: #1e3a5f;
+            border-bottom: 1px solid rgba(255,255,255,0.3);
+            padding-bottom: 5px;
+        }
+
+        .feature {
+            font-size: 15px;   /* ✔ كبرناها */
+            color: #1e3a5f;
+            margin-top: 8px;
+            line-height: 1.4;
+        }
+
+        /* RIGHT PANEL */
+        .main {
+            width: 68%;
+            padding: 40px;
+        }
+
+        h2 {
+            color: #1e3a5f;
+        }
+
+        /* INPUTS */
+        input, select {
+            width: 55%;          /* ✔ صغّرنا العرض */
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            display: block;
+        }
+
+        button {
+            padding: 10px 25px;
+            background: #086e27;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: #65a0db;
+        }
+
+        .result {
+            margin-top: 25px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #1e3a5f;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <h2>📊 Model Dashboard</h2>
+
+        <div class="box">
+               patient Records : <b>1000</b>
+        </div>
+
+        <div class="box">
+               Health Factors : <b>5</b>
+        </div>
+
+        <div class="box">
+            🎯 Accuracy : <b>82%</b>
+        </div>
+
+        <div class="feature-title">Features Meaning :</div>
+
+        <div class="feature">
+            • Pregnancies → number of pregnancies a patient had
+        </div>
+
+        <div class="feature">
+            • Glucose → blood sugar level in blood
+        </div>
+
+        <div class="feature">
+            • BMI → body mass index (weight ÷ height²)
+        </div>
+
+        <div class="feature">
+            • Diabetes Pedigree → family history risk of diabetes
+        </div>
+
+        <div class="feature">
+            • Age → age of the patient
+        </div>
+
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+
+        <h2>🩺 Diabetes Risk Predictor</h2>
+
+        <form action="/predict" method="post">
+
+            <input type="number" name="Pregnancies" placeholder="Pregnancies">
+
+            <input type="number" name="Glucose" placeholder="Glucose Level">
+
+            <input type="number" name="BMI" placeholder="BMI (weight / height²)">
+
+            <select name="dp">
+                <option value="Low">Low Family Risk</option>
+                <option value="Medium">Medium Family Risk</option>
+                <option value="High">High Family Risk</option>
+            </select>
+
+            <input type="number" name="Age" placeholder="Age">
+
+            <button type="submit">Predict</button>
+        </form>
+
+        <div class="result">
+            {{ prediction_text }}
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
